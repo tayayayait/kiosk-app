@@ -1,0 +1,454 @@
+/* ========================================================================
+   VIP 라운지 키오스크 시스템 - 디자인 토큰 & 글로벌 스타일
+   ======================================================================== */
+
+/* ========================================================================
+   1. 폰트
+   ======================================================================== */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ========================================================================
+   2. CSS 변수 - 주간 모드 (기본)
+   ======================================================================== */
+:root {
+  /* 색상 - Primary */
+  --color-primary: #C9A962;
+  --color-primary-hover: #D4B978;
+  --color-primary-active: #B8954D;
+
+  /* 색상 - Background & Surface */
+  --color-background: #F8F6F3;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F0EDE8;
+
+  /* 색상 - Text */
+  --color-text-primary: #2D2D2D;
+  --color-text-secondary: #6B6B6B;
+  --color-text-muted: #9B9B9B;
+
+  /* 색상 - Border */
+  --color-border: #E5E2DD;
+
+  /* 색상 - Semantic */
+  --color-success: #7CB07C;
+  --color-error: #E07B7B;
+  --color-warning: #E5A84B;
+
+  /* 색상 - System */
+  --color-overlay: rgba(0, 0, 0, 0.6);
+  --color-disabled-bg: #E0E0E0;
+  --color-disabled-text: #A0A0A0;
+  --color-focus-ring: #4D9FFF;
+
+  /* 간격 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* 타이포그래피 */
+  --font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-number: 'Inter', var(--font-family);
+
+  --font-size-display-xl: 72px;
+  --font-size-display-lg: 56px;
+  --font-size-heading-xl: 40px;
+  --font-size-heading-lg: 32px;
+  --font-size-heading-md: 24px;
+  --font-size-heading-sm: 20px;
+  --font-size-body-xl: 20px;
+  --font-size-body-lg: 18px;
+  --font-size-body-md: 16px;
+  --font-size-body-sm: 14px;
+  --font-size-caption: 12px;
+  --font-size-overline: 11px;
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.16);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease-out;
+  --transition-normal: 0.2s ease-out;
+  --transition-slow: 0.3s ease-out;
+
+  /* 야간 모드 Glow (기본은 없음) */
+  --color-glow: transparent;
+  --color-accent: var(--color-primary);
+}
+
+/* ========================================================================
+   3. CSS 변수 - 야간 모드
+   ======================================================================== */
+[data-theme="night"] {
+  /* 색상 - Primary */
+  --color-primary: #9B6DFF;
+  --color-primary-hover: #B08FFF;
+  --color-primary-active: #7A4FE0;
+  --color-accent: #FF4D8D;
+
+  /* 색상 - Background & Surface */
+  --color-background: #0D0D0F;
+  --color-surface: #1A1A1F;
+  --color-surface-alt: #252530;
+
+  /* 색상 - Text */
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #B8B8C0;
+  --color-text-muted: #6B6B75;
+
+  /* 색상 - Border */
+  --color-border: #3A3A45;
+
+  /* 색상 - Semantic */
+  --color-success: #4DFFFF;
+  --color-error: #FF4D6A;
+  --color-warning: #FFAA4D;
+
+  /* Glow 효과 */
+  --color-glow: rgba(155, 109, 255, 0.25);
+}
+
+/* ========================================================================
+   4. CSS Reset & 기본 스타일
+   ======================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ========================================================================
+   5. 키프레임 애니메이션
+   ======================================================================== */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes scanLine {
+  0% {
+    top: 0%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--color-primary);
+  }
+  50% {
+    box-shadow: 0 0 40px var(--color-primary);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================================================
+   6. 유틸리티 클래스
+   ======================================================================== */
+
+/* 애니메이션 */
+.animate-pulse {
+  animation: pulse 1.5s infinite;
+}
+
+.animate-bounce {
+  animation: bounce 1.5s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-normal);
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp var(--transition-slow);
+}
+
+.animate-scale-in {
+  animation: scaleIn var(--transition-normal);
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* 텍스트 */
+.text-center {
+  text-align: center;
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-success {
+  color: var(--color-success);
+}
+
+.text-error {
+  color: var(--color-error);
+}
+
+.text-warning {
+  color: var(--color-warning);
+}
+
+/* 폰트 크기 */
+.text-display-xl {
+  font-size: var(--font-size-display-xl);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text-display-lg {
+  font-size: var(--font-size-display-lg);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.text-heading-xl {
+  font-size: var(--font-size-heading-xl);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.text-heading-lg {
+  font-size: var(--font-size-heading-lg);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.text-heading-md {
+  font-size: var(--font-size-heading-md);
+  line-height: 1.3;
+}
+
+.text-body-xl {
+  font-size: var(--font-size-body-xl);
+  line-height: 1.6;
+}
+
+.text-body-lg {
+  font-size: var(--font-size-body-lg);
+  line-height: 1.6;
+}
+
+.text-body-md {
+  font-size: var(--font-size-body-md);
+  line-height: 1.5;
+}
+
+.text-body-sm {
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+}
+
+.text-caption {
+  font-size: var(--font-size-caption);
+  line-height: 1.4;
+}
+
+/* 폰트 굵기 */
+.font-light {
+  font-weight: var(--font-weight-light);
+}
+
+.font-regular {
+  font-weight: var(--font-weight-regular);
+}
+
+.font-medium {
+  font-weight: var(--font-weight-medium);
+}
+
+.font-semibold {
+  font-weight: var(--font-weight-semibold);
+}
+
+.font-bold {
+  font-weight: var(--font-weight-bold);
+}
+
+/* 숫자 폰트 */
+.font-number {
+  font-family: var(--font-family-number);
+}
+
+/* 스크롤바 스타일링 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-alt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* 포커스 스타일 */
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}

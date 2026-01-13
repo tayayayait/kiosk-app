@@ -1,0 +1,109 @@
+/* ========================================================================
+   IdleScreen (K-01) 스타일
+   ======================================================================== */
+.idle-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: var(--space-12);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-background);
+}
+
+/* 로고 */
+.idle-screen__logo {
+    margin-bottom: var(--space-16);
+    animation: pulse 3s ease-in-out infinite;
+}
+
+.idle-screen__logo-text {
+    font-size: 200px;
+    display: block;
+    filter: drop-shadow(0 0 40px var(--color-primary));
+}
+
+/* 환영 메시지 */
+.idle-screen__welcome {
+    font-size: var(--font-size-display-xl);
+    font-weight: var(--font-weight-light);
+    color: var(--color-primary);
+    letter-spacing: 0.2em;
+    margin-bottom: var(--space-16);
+    text-align: center;
+}
+
+/* 안내 */
+.idle-screen__guide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.idle-screen__guide-icon {
+    font-size: 64px;
+}
+
+.idle-screen__guide-text {
+    font-size: var(--font-size-body-xl);
+    color: var(--color-text-secondary);
+}
+
+/* 하단 정보 */
+.idle-screen__footer {
+    position: absolute;
+    bottom: var(--space-16);
+}
+
+.idle-screen__mode {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-6);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+}
+
+.idle-screen__mode-icon {
+    font-size: 20px;
+}
+
+.idle-screen__mode-text {
+    font-size: var(--font-size-body-md);
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+/* 야간 모드 효과 */
+.idle-screen__glow-effect {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at center,
+            rgba(155, 109, 255, 0.1) 0%,
+            transparent 70%);
+    animation: glowPulse 4s ease-in-out infinite;
+}
+
+/* 터치 시 효과 */
+.idle-screen:active {
+    background-color: var(--color-surface-alt);
+}
+
+.idle-screen:active .idle-screen__logo {
+    transform: scale(0.95);
+}
+
+/* 야간 모드 */
+[data-theme="night"] .idle-screen__welcome {
+    text-shadow: 0 0 40px var(--color-primary);
+}
+
+[data-theme="night"] .idle-screen__logo-text {
+    filter: drop-shadow(0 0 60px var(--color-primary));
+}

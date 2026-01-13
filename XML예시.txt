@@ -1,0 +1,1263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  VIP 라운지 키오스크 시스템 UI/UX 상세 명세서 v1.0
+  XML 형식 변환본
+-->
+<UIUXSpecification version="1.0">
+
+  <!-- ========================================================================
+       문서 메타데이터
+       ======================================================================== -->
+  <DocumentInfo>
+    <ProjectName>갤러리/VIP 라운지 키오스크 시스템</ProjectName>
+    <CreatedDate>2026-01-13</CreatedDate>
+    <Version>1.0</Version>
+  </DocumentInfo>
+
+  <!-- ========================================================================
+       1. 디자인 시스템 개요
+       ======================================================================== -->
+  <DesignSystem>
+    <Philosophy>
+      <Principle id="luxury">
+        <Name>럭셔리 &amp; 모던</Name>
+        <Description>VIP 라운지의 프리미엄 분위기 반영</Description>
+      </Principle>
+      <Principle id="intuitive">
+        <Name>직관적 UX</Name>
+        <Description>터치스크린 최적화, 최소한의 탭으로 목표 달성</Description>
+      </Principle>
+      <Principle id="accessibility">
+        <Name>접근성</Name>
+        <Description>어두운 조명에서도 가독성 확보</Description>
+      </Principle>
+      <Principle id="consistency">
+        <Name>일관성</Name>
+        <Description>주/야간 모드 간 통일된 경험 제공</Description>
+      </Principle>
+    </Philosophy>
+  </DesignSystem>
+
+  <!-- ========================================================================
+       2. 색상 팔레트 (Color Palette)
+       ======================================================================== -->
+  <ColorPalette>
+    
+    <!-- 2.1 주간 모드 -->
+    <ThemeMode id="day" name="주간 모드" description="갤러리 테마">
+      <Color role="primary" name="Gallery Gold" hex="#C9A962" rgb="201, 169, 98"/>
+      <Color role="primary-hover" name="Gold Light" hex="#D4B978" rgb="212, 185, 120"/>
+      <Color role="primary-active" name="Gold Dark" hex="#B8954D" rgb="184, 149, 77"/>
+      <Color role="background" name="Soft White" hex="#F8F6F3" rgb="248, 246, 243"/>
+      <Color role="surface" name="Pure White" hex="#FFFFFF" rgb="255, 255, 255"/>
+      <Color role="surface-alt" name="Warm Gray" hex="#F0EDE8" rgb="240, 237, 232"/>
+      <Color role="text-primary" name="Charcoal" hex="#2D2D2D" rgb="45, 45, 45"/>
+      <Color role="text-secondary" name="Medium Gray" hex="#6B6B6B" rgb="107, 107, 107"/>
+      <Color role="text-muted" name="Light Gray" hex="#9B9B9B" rgb="155, 155, 155"/>
+      <Color role="border" name="Border Gray" hex="#E5E2DD" rgb="229, 226, 221"/>
+      <Color role="success" name="Sage Green" hex="#7CB07C" rgb="124, 176, 124"/>
+      <Color role="error" name="Coral Red" hex="#E07B7B" rgb="224, 123, 123"/>
+      <Color role="warning" name="Amber" hex="#E5A84B" rgb="229, 168, 75"/>
+    </ThemeMode>
+
+    <!-- 2.2 야간 모드 -->
+    <ThemeMode id="night" name="야간 모드" description="VIP 클럽 테마">
+      <Color role="primary" name="Royal Purple" hex="#9B6DFF" rgb="155, 109, 255"/>
+      <Color role="primary-hover" name="Purple Light" hex="#B08FFF" rgb="176, 143, 255"/>
+      <Color role="primary-active" name="Purple Dark" hex="#7A4FE0" rgb="122, 79, 224"/>
+      <Color role="accent" name="Neon Magenta" hex="#FF4D8D" rgb="255, 77, 141"/>
+      <Color role="background" name="Deep Black" hex="#0D0D0F" rgb="13, 13, 15"/>
+      <Color role="surface" name="Dark Slate" hex="#1A1A1F" rgb="26, 26, 31"/>
+      <Color role="surface-alt" name="Elevated Dark" hex="#252530" rgb="37, 37, 48"/>
+      <Color role="text-primary" name="Pure White" hex="#FFFFFF" rgb="255, 255, 255"/>
+      <Color role="text-secondary" name="Silver" hex="#B8B8C0" rgb="184, 184, 192"/>
+      <Color role="text-muted" name="Dim Gray" hex="#6B6B75" rgb="107, 107, 117"/>
+      <Color role="border" name="Border Dark" hex="#3A3A45" rgb="58, 58, 69"/>
+      <Color role="success" name="Cyan Glow" hex="#4DFFFF" rgb="77, 255, 255"/>
+      <Color role="error" name="Hot Pink" hex="#FF4D6A" rgb="255, 77, 106"/>
+      <Color role="warning" name="Electric Amber" hex="#FFAA4D" rgb="255, 170, 77"/>
+      <Color role="glow-effect" name="Purple Glow" hex="#9B6DFF40" rgba="155, 109, 255, 25%"/>
+    </ThemeMode>
+
+    <!-- 2.3 공통 시스템 색상 -->
+    <SystemColors>
+      <Color role="overlay" name="Black 60%" hex="#00000099" rgba="0, 0, 0, 60%"/>
+      <Color role="disabled-bg" name="Gray Fade" hex="#E0E0E0" rgb="224, 224, 224"/>
+      <Color role="disabled-text" name="Muted Gray" hex="#A0A0A0" rgb="160, 160, 160"/>
+      <Color role="focus-ring" name="Blue Focus" hex="#4D9FFF" rgb="77, 159, 255"/>
+    </SystemColors>
+
+  </ColorPalette>
+
+  <!-- ========================================================================
+       3. 타이포그래피 (Typography)
+       ======================================================================== -->
+  <Typography>
+    
+    <!-- 3.1 폰트 패밀리 -->
+    <FontFamily>
+      <Primary name="Pretendard" description="한글 최적화" fallback="Noto Sans KR"/>
+      <Secondary name="Inter" description="숫자 및 영문"/>
+      <Fallback>-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif</Fallback>
+    </FontFamily>
+
+    <!-- 3.2 타입 스케일 -->
+    <TypeScale>
+      <Style token="display-xl" size="72px" lineHeight="1.1" letterSpacing="-0.02em" usage="메인 타이틀"/>
+      <Style token="display-lg" size="56px" lineHeight="1.15" letterSpacing="-0.02em" usage="섹션 헤더"/>
+      <Style token="heading-xl" size="40px" lineHeight="1.2" letterSpacing="-0.01em" usage="페이지 제목"/>
+      <Style token="heading-lg" size="32px" lineHeight="1.25" letterSpacing="-0.01em" usage="카드 제목"/>
+      <Style token="heading-md" size="24px" lineHeight="1.3" letterSpacing="0" usage="서브 제목"/>
+      <Style token="heading-sm" size="20px" lineHeight="1.35" letterSpacing="0" usage="소제목"/>
+      <Style token="body-xl" size="20px" lineHeight="1.6" letterSpacing="0" usage="강조 본문"/>
+      <Style token="body-lg" size="18px" lineHeight="1.6" letterSpacing="0" usage="본문 (기본)"/>
+      <Style token="body-md" size="16px" lineHeight="1.5" letterSpacing="0" usage="일반 텍스트"/>
+      <Style token="body-sm" size="14px" lineHeight="1.5" letterSpacing="0.01em" usage="보조 텍스트"/>
+      <Style token="caption" size="12px" lineHeight="1.4" letterSpacing="0.02em" usage="캡션/라벨"/>
+      <Style token="overline" size="11px" lineHeight="1.3" letterSpacing="0.1em" usage="오버라인"/>
+    </TypeScale>
+
+    <!-- 3.3 폰트 굵기 -->
+    <FontWeights>
+      <Weight name="Light" value="300" usage="대형 디스플레이 텍스트"/>
+      <Weight name="Regular" value="400" usage="본문"/>
+      <Weight name="Medium" value="500" usage="강조"/>
+      <Weight name="SemiBold" value="600" usage="버튼, 라벨"/>
+      <Weight name="Bold" value="700" usage="제목"/>
+    </FontWeights>
+
+  </Typography>
+
+  <!-- ========================================================================
+       4. 간격 시스템 (Spacing System)
+       ======================================================================== -->
+  <SpacingSystem baseUnit="8px">
+    <Space token="space-1" size="4px" usage="아이콘-텍스트 간격"/>
+    <Space token="space-2" size="8px" usage="인라인 요소 간격"/>
+    <Space token="space-3" size="12px" usage="밀접한 요소 간격"/>
+    <Space token="space-4" size="16px" usage="기본 내부 패딩"/>
+    <Space token="space-5" size="20px" usage="카드 내부 패딩"/>
+    <Space token="space-6" size="24px" usage="섹션 내부 간격"/>
+    <Space token="space-8" size="32px" usage="컴포넌트 간 간격"/>
+    <Space token="space-10" size="40px" usage="대형 섹션 간격"/>
+    <Space token="space-12" size="48px" usage="페이지 내부 패딩"/>
+    <Space token="space-16" size="64px" usage="주요 섹션 구분"/>
+    <Space token="space-20" size="80px" usage="대형 여백"/>
+    <Space token="space-24" size="96px" usage="페이지 상단/하단"/>
+  </SpacingSystem>
+
+  <!-- ========================================================================
+       5. 레이아웃 시스템 (Layout)
+       ======================================================================== -->
+  <LayoutSystem>
+    
+    <!-- 5.1 화면 규격 -->
+    <ScreenSpecs>
+      <Screen id="kiosk" name="키오스크" width="1080px" height="1920px" orientation="portrait" description="세로형 Full HD"/>
+      <Screen id="admin" name="관리자용 PC" width="1920px" height="1080px" orientation="landscape" description="가로형"/>
+      <SafeArea margin="48px" description="상하좌우 안전 영역"/>
+    </ScreenSpecs>
+
+    <!-- 5.2 키오스크 레이아웃 -->
+    <KioskLayout>
+      <Region id="header" height="120px">
+        <Content>로고, 시간, 모드 표시</Content>
+      </Region>
+      <Region id="main-content" height="variable" description="1680px - footer 높이">
+        <Content>동적 콘텐츠 영역</Content>
+      </Region>
+      <Region id="footer" height="120px">
+        <Content>진행 표시, 네비게이션</Content>
+      </Region>
+    </KioskLayout>
+
+    <!-- 5.3 관리자 프로그램 레이아웃 -->
+    <AdminLayout>
+      <Region id="sidebar" width="280px" position="left">
+        <Content>네비게이션 메뉴</Content>
+      </Region>
+      <Region id="header" height="64px" position="top">
+        <Content>헤더 영역</Content>
+      </Region>
+      <Region id="main-content" position="center">
+        <Content>메인 콘텐츠 영역</Content>
+      </Region>
+      <Region id="status-bar" height="48px" position="bottom">
+        <Content>상태 표시줄</Content>
+      </Region>
+    </AdminLayout>
+
+  </LayoutSystem>
+
+  <!-- ========================================================================
+       6. 컴포넌트 규격 (Components)
+       ======================================================================== -->
+  <Components>
+
+    <!-- 6.1 버튼 (Buttons) -->
+    <Buttons>
+      
+      <!-- 6.1.1 Primary Button -->
+      <Button id="primary" name="Primary Button" description="주요 액션">
+        <Sizes>
+          <Size name="large" height="72px"/>
+          <Size name="medium" height="56px"/>
+          <Size name="small" height="44px"/>
+        </Sizes>
+        <Specs>
+          <MinWidth>200px</MinWidth>
+          <Padding>0 48px</Padding>
+          <BorderRadius>12px</BorderRadius>
+          <Font token="body-lg" size="18px"/>
+          <FontWeight>600</FontWeight>
+          <Transition>all 0.2s ease-out</Transition>
+        </Specs>
+        <ThemeStyles>
+          <Theme mode="day">
+            <Background default="#C9A962" hover="#D4B978" active="#B8954D"/>
+            <TextColor>#FFFFFF</TextColor>
+            <Shadow>0 4px 16px rgba(0,0,0,0.1)</Shadow>
+          </Theme>
+          <Theme mode="night">
+            <Background default="#9B6DFF" hover="#B08FFF" active="#7A4FE0"/>
+            <TextColor>#FFFFFF</TextColor>
+            <Shadow>0 4px 16px rgba(0,0,0,0.1)</Shadow>
+            <GlowEffect>0 0 24px #9B6DFF40</GlowEffect>
+          </Theme>
+        </ThemeStyles>
+      </Button>
+
+      <!-- 6.1.2 Secondary Button -->
+      <Button id="secondary" name="Secondary Button" description="보조 액션">
+        <Sizes>
+          <Size name="large" height="72px"/>
+          <Size name="medium" height="56px"/>
+          <Size name="small" height="44px"/>
+        </Sizes>
+        <Specs>
+          <Border>2px solid</Border>
+          <Background>transparent</Background>
+        </Specs>
+        <ThemeStyles>
+          <Theme mode="day">
+            <BorderColor>#C9A962</BorderColor>
+            <TextColor>#C9A962</TextColor>
+            <HoverBackground>#C9A96210</HoverBackground>
+          </Theme>
+          <Theme mode="night">
+            <BorderColor>#9B6DFF</BorderColor>
+            <TextColor>#9B6DFF</TextColor>
+            <HoverBackground>#9B6DFF15</HoverBackground>
+          </Theme>
+        </ThemeStyles>
+      </Button>
+
+      <!-- 6.1.3 Ghost Button -->
+      <Button id="ghost" name="Ghost Button" description="최소 스타일">
+        <Specs>
+          <Border>none</Border>
+          <Background>transparent</Background>
+          <TextColor>var(--text-secondary)</TextColor>
+          <HoverTextColor>var(--primary)</HoverTextColor>
+          <HoverTextDecoration>underline</HoverTextDecoration>
+        </Specs>
+      </Button>
+
+      <!-- 6.1.4 키오스크 전용 대형 버튼 -->
+      <Button id="kiosk-large" name="키오스크 대형 버튼" description="키오스크 전용">
+        <Specs>
+          <Height>120px</Height>
+          <MinWidth>320px</MinWidth>
+          <BorderRadius>16px</BorderRadius>
+          <Font token="heading-md" size="24px"/>
+          <IconSize>48px</IconSize>
+          <IconPosition>left</IconPosition>
+          <TouchArea min="64px"/>
+        </Specs>
+      </Button>
+
+    </Buttons>
+
+    <!-- 6.2 카드 (Cards) -->
+    <Cards>
+      
+      <!-- 6.2.1 옵션 선택 카드 -->
+      <Card id="option-select" name="옵션 선택 카드" target="키오스크">
+        <Dimensions width="320px" height="400px"/>
+        <Specs>
+          <BorderRadius>24px</BorderRadius>
+          <Padding>32px</Padding>
+          <Transition>transform 0.3s, box-shadow 0.3s</Transition>
+        </Specs>
+        <States>
+          <State name="default">
+            <Border>1px solid var(--border)</Border>
+            <Shadow>0 4px 24px rgba(0,0,0,0.08)</Shadow>
+          </State>
+          <State name="selected">
+            <Border>3px solid var(--primary)</Border>
+            <Shadow>0 8px 32px var(--primary) 20%</Shadow>
+          </State>
+          <State name="hover">
+            <Transform>translateY(-8px)</Transform>
+          </State>
+        </States>
+        <ThemeStyles>
+          <Theme mode="day">
+            <Background>#FFFFFF</Background>
+          </Theme>
+          <Theme mode="night">
+            <Background>#1A1A1F</Background>
+          </Theme>
+        </ThemeStyles>
+        <ContentLayout>
+          <Element name="icon" size="96px" position="top-center"/>
+          <Element name="title" font="heading-lg" size="32px" weight="bold"/>
+          <Element name="description" font="body-md" size="16px" align="center"/>
+          <Element name="price" font="display-lg" size="56px" color="var(--primary)"/>
+        </ContentLayout>
+      </Card>
+
+      <!-- 6.2.2 티켓 정보 카드 -->
+      <Card id="ticket-info" name="티켓 정보 카드" target="관리자">
+        <Dimensions width="100%" maxWidth="480px"/>
+        <Specs>
+          <BorderRadius>16px</BorderRadius>
+          <Padding>24px</Padding>
+          <Background>var(--surface)</Background>
+          <Border>1px solid var(--border)</Border>
+        </Specs>
+        <ContentLayout>
+          <Divider style="1px solid var(--border)" margin="16px 0"/>
+          <Label font="caption" size="12px" color="var(--text-muted)" textTransform="uppercase"/>
+          <Value font="body-lg" size="18px" color="var(--text-primary)"/>
+        </ContentLayout>
+      </Card>
+
+      <!-- 6.2.3 쿠폰 상태 카드 -->
+      <Card id="coupon-status" name="쿠폰 상태 카드">
+        <Dimensions width="200px" height="160px"/>
+        <Specs>
+          <BorderRadius>16px</BorderRadius>
+        </Specs>
+        <States>
+          <State name="unused" description="미사용">
+            <Background>var(--success) 10%</Background>
+            <Border>2px solid var(--success)</Border>
+          </State>
+          <State name="used" description="사용완료">
+            <Background>var(--surface-alt)</Background>
+            <Border>1px dashed var(--text-muted)</Border>
+          </State>
+        </States>
+        <ContentLayout>
+          <Element name="coupon-number" font="heading-xl" size="40px" align="center"/>
+          <Element name="status-text" font="body-sm" size="14px"/>
+          <Element name="used-time" font="caption" size="12px" color="var(--text-muted)"/>
+        </ContentLayout>
+      </Card>
+
+    </Cards>
+
+    <!-- 6.3 입력 필드 (Input Fields) -->
+    <InputFields>
+      
+      <!-- 6.3.1 텍스트 입력 -->
+      <Input id="text-input" name="텍스트 입력" target="관리자">
+        <Specs>
+          <Height>56px</Height>
+          <BorderRadius>12px</BorderRadius>
+          <Padding>16px</Padding>
+          <Background>var(--surface)</Background>
+          <Font token="body-lg" size="18px"/>
+          <Transition>border-color 0.2s</Transition>
+        </Specs>
+        <States>
+          <State name="default">
+            <Border>1px solid var(--border)</Border>
+          </State>
+          <State name="focus">
+            <Border>2px solid var(--primary)</Border>
+          </State>
+        </States>
+        <Label font="body-sm" size="14px" marginBottom="8px" position="outside-top"/>
+        <Placeholder color="var(--text-muted)"/>
+      </Input>
+
+      <!-- 6.3.2 수량 선택기 -->
+      <Input id="quantity-selector" name="수량 선택기" target="키오스크">
+        <Dimensions width="280px" height="80px"/>
+        <Specs>
+          <ButtonSize>80px</ButtonSize>
+          <ButtonShape>circle</ButtonShape>
+          <ButtonIconSize>32px</ButtonIconSize>
+          <NumberAreaWidth>120px</NumberAreaWidth>
+          <NumberFont token="display-lg" size="56px"/>
+          <ButtonBackground>var(--surface-alt)</ButtonBackground>
+          <ButtonHoverBackground>var(--primary) 20%</ButtonHoverBackground>
+        </Specs>
+        <Icons>
+          <Decrease>minus</Decrease>
+          <Increase>plus</Increase>
+        </Icons>
+      </Input>
+
+    </InputFields>
+
+    <!-- 6.4 모달 (Modals) -->
+    <Modals>
+      
+      <!-- 6.4.1 확인 모달 -->
+      <Modal id="confirm" name="확인 모달">
+        <Dimensions>
+          <Kiosk width="480px"/>
+          <Admin width="400px"/>
+        </Dimensions>
+        <Specs>
+          <BorderRadius>24px</BorderRadius>
+          <Padding>48px</Padding>
+          <Background>var(--surface)</Background>
+          <Shadow>0 24px 64px rgba(0,0,0,0.25)</Shadow>
+          <Overlay>#00000099</Overlay>
+        </Specs>
+        <Animation>
+          <Entry>fade-in 0.2s, scale 0.95 to 1</Entry>
+        </Animation>
+        <ContentLayout>
+          <Element name="icon" size="72px" position="top-center"/>
+          <Element name="title" font="heading-lg" size="32px" align="center"/>
+          <Element name="body" font="body-lg" size="18px" align="center" color="var(--text-secondary)"/>
+          <Element name="button-area" marginTop="32px" gap="16px"/>
+        </ContentLayout>
+      </Modal>
+
+      <!-- 6.4.2 결제 진행 모달 -->
+      <Modal id="payment-processing" name="결제 진행 모달">
+        <Dimensions width="fullscreen" target="키오스크"/>
+        <Specs>
+          <Background>var(--background) 95%</Background>
+        </Specs>
+        <ContentLayout>
+          <Element name="spinner" size="96px"/>
+          <Element name="status-text" font="heading-md" size="24px"/>
+          <Element name="guide-text" font="body-lg" size="18px" color="var(--text-secondary)"/>
+          <Element name="cancel-button" style="ghost" position="bottom-fixed"/>
+        </ContentLayout>
+        <StatusMessages>
+          <Status id="waiting" text="카드를 삽입해 주세요" animation="bounce"/>
+          <Status id="processing" text="결제 처리 중입니다..." animation="spinner"/>
+          <Status id="authorizing" text="승인 요청 중..." showProgress="true"/>
+          <Status id="success" text="결제가 완료되었습니다" icon="check-circle" color="var(--success)"/>
+          <Status id="failed" text="결제 실패" icon="x-circle" color="var(--error)" showRetry="true"/>
+        </StatusMessages>
+      </Modal>
+
+      <!-- 6.4.3 성공/에러 모달 -->
+      <Modal id="result" name="성공/에러 모달">
+        <Variants>
+          <Variant type="success">
+            <Icon name="check-circle" size="96px" color="var(--success)"/>
+            <Animation>scale + bounce</Animation>
+          </Variant>
+          <Variant type="error">
+            <Icon name="x-circle" size="96px" color="var(--error)"/>
+            <Animation>scale + bounce</Animation>
+          </Variant>
+        </Variants>
+        <AutoClose delay="3000" condition="success"/>
+      </Modal>
+
+    </Modals>
+
+  </Components>
+
+  <!-- ========================================================================
+       7. 화면별 상세 UI 명세 (키오스크)
+       ======================================================================== -->
+  <Screens target="kiosk">
+
+    <!-- 7.1 화면 플로우 -->
+    <ScreenFlow>
+      <Flow from="K-01-Idle" to="K-02-Select" trigger="touch"/>
+      <Flow from="K-02-Select" to="K-04-Count" trigger="select-general"/>
+      <Flow from="K-02-Select" to="K-05-Verify" trigger="select-vip"/>
+      <Flow from="K-04-Count" to="K-06-Payment" trigger="confirm"/>
+      <Flow from="K-05-Verify" to="K-06-Payment" trigger="verify-success"/>
+      <Flow from="K-06-Payment" to="K-07-Complete" trigger="payment-success"/>
+      <Flow from="K-07-Complete" to="K-01-Idle" trigger="timeout" delay="10s"/>
+    </ScreenFlow>
+
+    <!-- K-01: 대기 화면 -->
+    <Screen id="K-01" name="대기 화면" alias="Idle Screen">
+      <Description>터치 대기 상태의 초기 화면</Description>
+      <Elements>
+        <Element id="logo" type="image">
+          <Height>200px</Height>
+          <Position>center</Position>
+          <VerticalPosition>30%</VerticalPosition>
+        </Element>
+        <Element id="welcome-message" type="text">
+          <Content>환 영 합 니 다</Content>
+          <Font token="display-xl" size="72px"/>
+          <Color>var(--primary)</Color>
+        </Element>
+        <Element id="guide-text" type="text">
+          <Content>화면을 터치하여 시작하세요</Content>
+          <Font token="body-xl" size="20px"/>
+          <Color>var(--text-secondary)</Color>
+          <Icon name="hand" size="48px" animation="pulse" duration="1.5s"/>
+        </Element>
+        <Element id="time-display" type="clock">
+          <Font token="heading-md" size="24px"/>
+          <Position bottom="120px"/>
+        </Element>
+        <Element id="mode-badge" type="badge">
+          <Font token="caption" size="12px"/>
+          <Variants>
+            <Variant mode="day" icon="sun" text="DAY MODE"/>
+            <Variant mode="night" icon="moon" text="NIGHT MODE"/>
+          </Variants>
+        </Element>
+      </Elements>
+      <Animations>
+        <Animation target="logo" type="glow" duration="3s" infinite="true"/>
+        <Animation target="guide-icon" type="bounce" translateY="8px" duration="1.5s" easing="ease-in-out" infinite="true"/>
+        <Animation target="background" type="gradient-shift" duration="10s" mode="night-only"/>
+      </Animations>
+      <Interactions>
+        <TouchFeedback type="ripple" area="fullscreen"/>
+      </Interactions>
+    </Screen>
+
+    <!-- K-02: 옵션 선택 화면 (주간) -->
+    <Screen id="K-02-Day" name="옵션 선택 화면 (주간)" mode="day">
+      <Description>갤러리 입장권 선택 화면</Description>
+      <Layout>
+        <Header height="120px">
+          <TimeDisplay position="left"/>
+          <ModeBadge icon="sun" text="DAY MODE" position="center"/>
+          <BackButton style="ghost" touchArea="48px" position="right"/>
+        </Header>
+        <MainContent>
+          <Title>
+            <Content>입장권을 선택해 주세요</Content>
+            <Font token="heading-xl" size="40px"/>
+            <Align>center</Align>
+          </Title>
+          <CardGrid columns="1" gap="24px" align="center">
+            <OptionCard ref="option-select">
+              <Icon name="palette" size="96px"/>
+              <Title>갤러리 입장권</Title>
+              <Description>성인 1인 기준 / 음료 2잔 포함</Description>
+              <Price currency="₩">15,000</Price>
+            </OptionCard>
+          </CardGrid>
+        </MainContent>
+        <Footer height="120px">
+          <ProgressIndicator current="1" total="4" style="dots" size="12px"/>
+        </Footer>
+      </Layout>
+    </Screen>
+
+    <!-- K-03: 옵션 선택 화면 (야간) -->
+    <Screen id="K-03-Night" name="옵션 선택 화면 (야간)" mode="night">
+      <Description>VIP 클럽 옵션 선택 화면</Description>
+      <Layout>
+        <Header height="120px">
+          <TimeDisplay position="left"/>
+          <ModeBadge icon="moon" text="NIGHT MODE" position="center"/>
+          <BackButton style="ghost" touchArea="48px" position="right"/>
+        </Header>
+        <MainContent>
+          <Title>
+            <Content>옵션을 선택해 주세요</Content>
+            <Font token="heading-xl" size="40px"/>
+            <Align>center</Align>
+          </Title>
+          <CardGrid columns="3" gap="24px" align="center">
+            <OptionCard ref="option-select" id="general">
+              <Icon name="party-popper" size="96px"/>
+              <Title>일반 입장</Title>
+              <Description>음료 2잔 포함</Description>
+              <Price currency="₩">30,000</Price>
+            </OptionCard>
+            <OptionCard ref="option-select" id="corkage">
+              <Icon name="champagne" size="96px"/>
+              <Title>콜키지</Title>
+              <Description>음료 무제한</Description>
+              <Price currency="₩">50,000</Price>
+            </OptionCard>
+            <OptionCard ref="option-select" id="vip" special="true">
+              <Icon name="crown" size="96px"/>
+              <Title>VIP 회원</Title>
+              <Description>회원 전용</Description>
+              <ActionText>회원권 스캔</ActionText>
+              <SpecialBorder gradient="gold-purple"/>
+            </OptionCard>
+          </CardGrid>
+        </MainContent>
+        <Footer height="120px">
+          <ProgressIndicator current="1" total="4" style="dots" size="12px"/>
+        </Footer>
+      </Layout>
+      <NightEffects>
+        <GlowOnHover intensity="enhanced"/>
+      </NightEffects>
+    </Screen>
+
+    <!-- K-04: 인원 선택 화면 -->
+    <Screen id="K-04" name="인원 선택 화면" alias="Count Screen">
+      <Description>입장 인원 선택 및 결제 금액 확인</Description>
+      <Layout>
+        <Header height="120px">
+          <TimeDisplay/>
+          <ModeBadge/>
+          <BackButton/>
+        </Header>
+        <MainContent>
+          <Title>
+            <Content>입장 인원을 선택해 주세요</Content>
+            <Font token="heading-xl" size="40px"/>
+          </Title>
+          <QuantitySelector ref="quantity-selector">
+            <MinValue>1</MinValue>
+            <MaxValue>10</MaxValue>
+            <DefaultValue>1</DefaultValue>
+          </QuantitySelector>
+          <SelectedCountDisplay>
+            <Format>{count}명 선택됨</Format>
+            <Font token="body-lg" size="18px"/>
+          </SelectedCountDisplay>
+          <PriceCalculationCard>
+            <Background>var(--surface)</Background>
+            <Padding>24px</Padding>
+            <BorderRadius>16px</BorderRadius>
+            <LineItem>
+              <Label>{ticketType} × {count}</Label>
+              <Font token="body-lg" size="18px"/>
+              <Color>var(--text-secondary)</Color>
+            </LineItem>
+            <TotalPrice>
+              <Format>₩{unitPrice} × {count} = ₩{totalPrice}</Format>
+              <Font token="heading-lg" size="32px"/>
+              <FontWeight>bold</FontWeight>
+              <Color>var(--primary)</Color>
+            </TotalPrice>
+          </PriceCalculationCard>
+          <PaymentButton ref="kiosk-large">
+            <Text>결제하기</Text>
+            <DisabledWhen>count === 0</DisabledWhen>
+          </PaymentButton>
+        </MainContent>
+        <Footer height="120px">
+          <ProgressIndicator current="2" total="4"/>
+        </Footer>
+      </Layout>
+    </Screen>
+
+    <!-- K-05: 회원 인증 화면 -->
+    <Screen id="K-05" name="회원 인증 화면" alias="VIP Verify">
+      <Description>VIP 회원권 스캔 인증 화면</Description>
+      <Layout>
+        <Header height="120px">
+          <TimeDisplay/>
+          <ModeBadge/>
+          <BackButton/>
+        </Header>
+        <MainContent>
+          <Title>
+            <Content>VIP 회원 인증</Content>
+            <Font token="heading-xl" size="40px"/>
+          </Title>
+          <ScanArea>
+            <Dimensions width="320px" height="320px"/>
+            <Background>var(--surface)</Background>
+            <BorderRadius>24px</BorderRadius>
+            <Icon name="scan" size="120px" color="var(--primary)"/>
+            <GuideText>
+              <Content>회원권 또는 QR 코드를 리더기에 스캔해 주세요</Content>
+              <Font token="heading-md" size="24px"/>
+              <Align>center</Align>
+            </GuideText>
+            <ScanLineAnimation duration="2s" timing="linear" infinite="true"/>
+          </ScanArea>
+          <ManualInputButton ref="secondary">
+            <Text>직접 회원번호 입력</Text>
+            <Position>bottom</Position>
+          </ManualInputButton>
+        </MainContent>
+        <Footer height="120px">
+          <ProgressIndicator current="2" total="4"/>
+        </Footer>
+      </Layout>
+      <Events>
+        <OnSuccess>
+          <Icon name="check-circle" color="var(--success)"/>
+          <HapticFeedback type="vibrate"/>
+          <Navigate to="K-06"/>
+        </OnSuccess>
+        <OnFailure>
+          <Modal ref="result" type="error"/>
+          <Message>인증에 실패했습니다. 다시 시도해 주세요.</Message>
+        </OnFailure>
+      </Events>
+    </Screen>
+
+    <!-- K-06: 결제 진행 화면 -->
+    <Screen id="K-06" name="결제 진행 화면" alias="Payment Screen">
+      <Description>신용카드 결제 처리 화면</Description>
+      <Layout fullscreen="true">
+        <MainContent verticalAlign="center">
+          <PaymentIcon name="credit-card" size="96px">
+            <Animation type="bounce" when="waiting"/>
+          </PaymentIcon>
+          <StatusText ref="heading-md">
+            <States>
+              <State id="waiting">카드를 삽입해 주세요</State>
+              <State id="processing">결제 처리 중입니다...</State>
+              <State id="authorizing">승인 요청 중...</State>
+              <State id="success">결제가 완료되었습니다</State>
+              <State id="failed">결제 실패</State>
+            </States>
+          </StatusText>
+          <AmountDisplay>
+            <Label>결제 금액:</Label>
+            <Value>₩{amount}</Value>
+            <Font token="heading-lg" size="32px"/>
+          </AmountDisplay>
+          <LoadingSpinner size="96px" visible="processing|authorizing"/>
+          <ProgressBar visible="authorizing"/>
+          <CancelButton ref="ghost" position="bottom-fixed">
+            <Text>취소하기</Text>
+          </CancelButton>
+        </MainContent>
+      </Layout>
+    </Screen>
+
+    <!-- K-07: 발권 완료 화면 -->
+    <Screen id="K-07" name="발권 완료 화면" alias="Complete Screen">
+      <Description>결제 완료 및 띠지 출력 안내</Description>
+      <Layout>
+        <MainContent verticalAlign="center">
+          <SuccessIcon name="check-circle" size="120px" color="var(--success)">
+            <Animation type="bounce"/>
+          </SuccessIcon>
+          <CompletionMessage>
+            <Content>발권이 완료되었습니다</Content>
+            <Font token="heading-xl" size="40px"/>
+            <Align>center</Align>
+          </CompletionMessage>
+          <ReceiptCard>
+            <Background>var(--surface)</Background>
+            <Padding>32px</Padding>
+            <BorderRadius>24px</BorderRadius>
+            <InfoRow label="발권 번호" value="{ticketNumber}" format="TKT-YYYYMMDDNNNNN"/>
+            <InfoRow label="발권 유형" value="{ticketType}"/>
+            <InfoRow label="인원" value="{count}명"/>
+            <InfoRow label="결제 금액" value="₩{amount}"/>
+            <InfoRow label="음료 쿠폰" value="{couponCount}잔 (1인당 2잔)"/>
+          </ReceiptCard>
+          <PrinterGuide>
+            <Icon name="printer" animation="pulse"/>
+            <Text>손목 띠지를 수령해 주세요</Text>
+            <Subtext>출력 중...</Subtext>
+            <Font token="body-xl" size="20px"/>
+            <Color>var(--warning)</Color>
+          </PrinterGuide>
+          <CountdownText>
+            <Format>{seconds}초 후 자동으로 처음으로 돌아갑니다</Format>
+            <InitialValue>10</InitialValue>
+            <Font token="body-sm" size="14px"/>
+            <Color>var(--text-muted)</Color>
+          </CountdownText>
+          <HomeButton ref="secondary">
+            <Text>처음으로</Text>
+          </HomeButton>
+        </MainContent>
+      </Layout>
+      <AutoRedirect delay="10000" to="K-01"/>
+    </Screen>
+
+  </Screens>
+
+  <!-- ========================================================================
+       8. 관리자 프로그램 화면 명세
+       ======================================================================== -->
+  <Screens target="admin">
+
+    <!-- 화면 플로우 -->
+    <ScreenFlow>
+      <Flow from="A-00-Login" to="A-01-Dashboard" trigger="login-success"/>
+    </ScreenFlow>
+
+    <!-- A-01: 메인 대시보드 (QR 스캔 화면) -->
+    <Screen id="A-01" name="메인 대시보드" alias="QR Scan">
+      <Description>QR 스캔 및 티켓 정보 조회</Description>
+      <Layout>
+        <Sidebar width="280px" fixed="true">
+          <MenuItem id="dashboard" icon="home" text="대시보드"/>
+          <MenuItem id="qr-scan" icon="scan" text="QR 스캔" active="true"/>
+          <MenuItem id="ticket-list" icon="list" text="발권 현황"/>
+          <MenuItem id="settings" icon="settings" text="설정"/>
+          <Divider/>
+          <StatusInfo>
+            <Item label="모드" value="{currentMode}"/>
+            <Item label="발권" value="{todayTicketCount}건"/>
+          </StatusInfo>
+        </Sidebar>
+        <MainContent>
+          <SplitView ratio="1:1" gap="24px">
+            <!-- 좌측: 스캔 영역 -->
+            <Panel id="scan-panel">
+              <ScanArea width="400px" height="300px">
+                <Background>var(--surface)</Background>
+                <Border style="dashed" color="var(--border)"/>
+                <GuideText>QR코드를 스캔해 주세요</GuideText>
+              </ScanArea>
+            </Panel>
+            <!-- 우측: 티켓 정보 -->
+            <Panel id="ticket-panel">
+              <TicketInfoCard ref="ticket-info">
+                <EmptyState visible="no-scan">
+                  <Text>스캔된 정보가 없습니다</Text>
+                </EmptyState>
+                <Header>
+                  <TicketNumber font="heading-md"/>
+                  <ValidityBadge>
+                    <Valid background="var(--success)" text="유효"/>
+                    <Expired background="var(--error)" text="만료됨"/>
+                  </ValidityBadge>
+                </Header>
+                <InfoSection>
+                  <Row label="발권 일시" format="YYYY-MM-DD HH:mm"/>
+                  <Row label="발권 유형" icons="true"/>
+                  <Row label="결제 금액" format="₩{amount}"/>
+                  <Row label="인원" format="{count}명"/>
+                </InfoSection>
+                <Divider/>
+                <CouponSection>
+                  <Title icon="cup">음료 쿠폰</Title>
+                  <CouponGrid columns="2" gap="16px">
+                    <CouponCard ref="coupon-status" index="1"/>
+                    <CouponCard ref="coupon-status" index="2"/>
+                  </CouponGrid>
+                  <UseButton ref="primary" size="medium">
+                    <Text>사용 처리</Text>
+                    <Action>markCouponAsUsed</Action>
+                  </UseButton>
+                </CouponSection>
+              </TicketInfoCard>
+            </Panel>
+          </SplitView>
+        </MainContent>
+        <StatusBar height="48px" position="bottom">
+          <ConnectionStatus>
+            <Indicator size="12px"/>
+            <Text>스캐너 정상</Text>
+          </ConnectionStatus>
+          <LastScanInfo>
+            <Label>마지막 스캔:</Label>
+            <Value>{lastScanTime}</Value>
+          </LastScanInfo>
+        </StatusBar>
+      </Layout>
+    </Screen>
+
+    <!-- A-02: 티켓 정보 상세 -->
+    <Screen id="A-02" name="티켓 정보 표시" alias="Ticket Detail">
+      <Description>스캔 후 상세 티켓 정보 표시</Description>
+      <TicketInfoDisplay>
+        <Sections>
+          <Section name="header">
+            <TicketNumber font="heading-md"/>
+            <ValidityBadge/>
+          </Section>
+          <Section name="basic-info">
+            <Field label="발권 일시" format="YYYY-MM-DD HH:mm"/>
+            <Field label="발권 유형" values="일반|콜키지|VIP" showIcon="true"/>
+            <Field label="결제 금액" format="₩{amount}"/>
+            <Field label="인원" format="{count}명"/>
+          </Section>
+          <Section name="coupons">
+            <Title>음료 쿠폰</Title>
+            <CouponStatusGrid/>
+          </Section>
+        </Sections>
+        <CouponStates>
+          <State name="unused">
+            <Border>solid</Border>
+            <BorderColor>var(--success)</BorderColor>
+            <Text>사용 가능</Text>
+          </State>
+          <State name="used">
+            <Border>dashed</Border>
+            <BorderColor>var(--text-muted)</BorderColor>
+            <TextDecoration>line-through</TextDecoration>
+            <UsedTimeDisplay font="caption" color="var(--text-muted)"/>
+          </State>
+        </CouponStates>
+      </TicketInfoDisplay>
+    </Screen>
+
+    <!-- A-03: 발권 현황 화면 -->
+    <Screen id="A-03" name="발권 현황" alias="Ticket List">
+      <Description>당일 발권 목록 조회 및 필터링</Description>
+      <Layout>
+        <Sidebar ref="A-01-sidebar"/>
+        <MainContent>
+          <PageTitle>오늘의 발권 현황</PageTitle>
+          <FilterBar>
+            <Dropdown id="date-filter" options="전체|오늘|이번 주"/>
+            <ToggleGroup id="type-filter">
+              <Toggle value="general" label="일반"/>
+              <Toggle value="corkage" label="콜키지"/>
+              <Toggle value="vip" label="VIP"/>
+            </ToggleGroup>
+          </FilterBar>
+          <DataTable>
+            <Header background="var(--surface-alt)" font="body-sm" color="var(--text-muted)">
+              <Column id="number" label="번호" width="120px"/>
+              <Column id="time" label="시간" width="80px"/>
+              <Column id="type" label="유형" width="80px"/>
+              <Column id="count" label="인원" width="60px"/>
+              <Column id="amount" label="금액" width="80px"/>
+              <Column id="status" label="상태" width="60px"/>
+            </Header>
+            <Row height="56px" hoverBackground="var(--primary) 5%">
+              <StatusIndicator>
+                <HasCoupons icon="circle-filled" color="var(--success)"/>
+                <NoCoupons icon="circle-outline" color="var(--text-muted)"/>
+              </StatusIndicator>
+            </Row>
+          </DataTable>
+          <Pagination style="ghost" currentHighlight="var(--primary)"/>
+        </MainContent>
+        <StatusBar height="48px">
+          <TodaySummary>
+            <Item label="오늘 총 발권" value="{count}건"/>
+            <Item label="매출" value="₩{revenue}"/>
+          </TodaySummary>
+        </StatusBar>
+      </Layout>
+    </Screen>
+
+  </Screens>
+
+  <!-- ========================================================================
+       9. 애니메이션 & 트랜지션 가이드
+       ======================================================================== -->
+  <AnimationSystem>
+    
+    <!-- 9.1 기본 트랜지션 -->
+    <Transitions>
+      <Transition id="button-hover" property="background-color" duration="0.2s" easing="ease-out"/>
+      <Transition id="card-hover" property="transform, box-shadow" duration="0.3s" easing="ease-out"/>
+      <Transition id="modal-enter" property="opacity, transform" duration="0.2s, 0.25s" easing="ease-out"/>
+      <Transition id="page-transition" property="opacity" duration="0.3s" easing="ease-in-out"/>
+      <Transition id="focus-ring" property="box-shadow" duration="0.15s" easing="ease-in-out"/>
+    </Transitions>
+
+    <!-- 9.2 키프레임 애니메이션 -->
+    <Keyframes>
+      
+      <Keyframe name="pulse">
+        <Frame at="0%">opacity: 1</Frame>
+        <Frame at="50%">opacity: 0.6</Frame>
+        <Frame at="100%">opacity: 1</Frame>
+        <Duration>1.5s</Duration>
+        <Iteration>infinite</Iteration>
+      </Keyframe>
+
+      <Keyframe name="bounce">
+        <Frame at="0%">translateY: 0</Frame>
+        <Frame at="50%">translateY: -8px</Frame>
+        <Frame at="100%">translateY: 0</Frame>
+        <Duration>1.5s</Duration>
+        <Iteration>infinite</Iteration>
+        <Easing>ease-in-out</Easing>
+      </Keyframe>
+
+      <Keyframe name="scanLine">
+        <Frame at="0%">top: 0%</Frame>
+        <Frame at="100%">top: 100%</Frame>
+        <Duration>2s</Duration>
+        <Iteration>infinite</Iteration>
+        <Easing>linear</Easing>
+      </Keyframe>
+
+      <Keyframe name="ripple">
+        <Frame at="0%">transform: scale(0); opacity: 1</Frame>
+        <Frame at="100%">transform: scale(4); opacity: 0</Frame>
+        <Duration>0.6s</Duration>
+        <Easing>ease-out</Easing>
+      </Keyframe>
+
+      <Keyframe name="glowPulse" mode="night-only">
+        <Frame at="0%">box-shadow: 0 0 20px var(--primary) 20%</Frame>
+        <Frame at="50%">box-shadow: 0 0 40px var(--primary) 40%</Frame>
+        <Frame at="100%">box-shadow: 0 0 20px var(--primary) 20%</Frame>
+        <Duration>3s</Duration>
+        <Iteration>infinite</Iteration>
+        <Easing>ease-in-out</Easing>
+      </Keyframe>
+
+    </Keyframes>
+
+  </AnimationSystem>
+
+  <!-- ========================================================================
+       10. 아이콘 시스템
+       ======================================================================== -->
+  <IconSystem>
+    
+    <!-- 10.1 스타일 -->
+    <Style>
+      <DayMode>Outlined</DayMode>
+      <NightMode>Filled with Glow</NightMode>
+      <DefaultSize>24px</DefaultSize>
+      <StrokeWidth>1.5px</StrokeWidth>
+      <RecommendedLibraries>
+        <Library name="Lucide Icons" url="https://lucide.dev"/>
+        <Library name="Phosphor Icons" url="https://phosphoricons.com"/>
+      </RecommendedLibraries>
+    </Style>
+
+    <!-- 10.2 크기 체계 -->
+    <SizeScale>
+      <Size value="16px" usage="인라인, 버튼 아이콘"/>
+      <Size value="24px" usage="메뉴, 일반 UI"/>
+      <Size value="32px" usage="카드 내 아이콘"/>
+      <Size value="48px" usage="강조 아이콘"/>
+      <Size value="64px" usage="대형 UI 아이콘"/>
+      <Size value="96px" usage="히어로 아이콘, 모달 아이콘"/>
+      <Size value="120px" usage="키오스크 메인 아이콘"/>
+    </SizeScale>
+
+    <!-- 10.3 주요 아이콘 목록 -->
+    <IconList>
+      <Category name="갤러리">
+        <Icon>palette</Icon>
+        <Icon>image</Icon>
+        <Icon>frame</Icon>
+      </Category>
+      <Category name="파티/클럽">
+        <Icon>party-popper</Icon>
+        <Icon>music</Icon>
+        <Icon>sparkles</Icon>
+      </Category>
+      <Category name="콜키지">
+        <Icon>wine</Icon>
+        <Icon>champagne</Icon>
+        <Icon>bottle</Icon>
+      </Category>
+      <Category name="VIP">
+        <Icon>crown</Icon>
+        <Icon>diamond</Icon>
+        <Icon>star</Icon>
+      </Category>
+      <Category name="결제">
+        <Icon>credit-card</Icon>
+        <Icon>wallet</Icon>
+        <Icon>banknotes</Icon>
+      </Category>
+      <Category name="스캔">
+        <Icon>scan</Icon>
+        <Icon>qr-code</Icon>
+        <Icon>barcode</Icon>
+      </Category>
+      <Category name="음료">
+        <Icon>cup</Icon>
+        <Icon>glass-water</Icon>
+        <Icon>coffee</Icon>
+      </Category>
+      <Category name="상태">
+        <Icon>check</Icon>
+        <Icon>check-circle</Icon>
+        <Icon>x</Icon>
+        <Icon>x-circle</Icon>
+        <Icon>alert-triangle</Icon>
+      </Category>
+      <Category name="시간">
+        <Icon>clock</Icon>
+        <Icon>calendar</Icon>
+      </Category>
+      <Category name="인원">
+        <Icon>users</Icon>
+        <Icon>user</Icon>
+        <Icon>user-plus</Icon>
+      </Category>
+      <Category name="네비게이션">
+        <Icon>arrow-left</Icon>
+        <Icon>arrow-right</Icon>
+        <Icon>home</Icon>
+        <Icon>menu</Icon>
+      </Category>
+    </IconList>
+
+  </IconSystem>
+
+  <!-- ========================================================================
+       11. 접근성 가이드라인
+       ======================================================================== -->
+  <AccessibilityGuidelines>
+    
+    <!-- 11.1 터치 타겟 -->
+    <TouchTargets>
+      <MinimumSize standard="WCAG 2.1">44px × 44px</MinimumSize>
+      <RecommendedSize>48px × 48px</RecommendedSize>
+      <KioskSize>64px × 64px</KioskSize>
+      <MinimumGap>8px</MinimumGap>
+    </TouchTargets>
+
+    <!-- 11.2 색상 대비 -->
+    <ColorContrast>
+      <NormalText minRatio="4.5:1"/>
+      <LargeText threshold="24px" minRatio="3:1"/>
+      <UIComponents minRatio="3:1"/>
+    </ColorContrast>
+
+    <!-- 11.3 포커스 표시 -->
+    <FocusIndicators>
+      <Ring style="2px solid #4D9FFF"/>
+      <Offset>2px</Offset>
+      <AlwaysVisible>true</AlwaysVisible>
+      <Note>터치 디바이스에서도 키보드 지원</Note>
+    </FocusIndicators>
+
+    <!-- 11.4 피드백 -->
+    <Feedback>
+      <TouchClick>시각적 피드백 50ms 이내</TouchClick>
+      <Loading threshold="0.5s">로딩 표시 필수</Loading>
+      <Results>색상 + 아이콘 + 텍스트 조합</Results>
+    </Feedback>
+
+  </AccessibilityGuidelines>
+
+  <!-- ========================================================================
+       12. 반응형 고려사항
+       ======================================================================== -->
+  <ResponsiveDesign>
+    
+    <!-- 12.1 키오스크 (고정) -->
+    <DeviceType id="kiosk">
+      <Resolution>1080 × 1920px</Resolution>
+      <Orientation>portrait</Orientation>
+      <Layout>fixed</Layout>
+      <TouchOptimized>true</TouchOptimized>
+      <ScrollMinimized>true</ScrollMinimized>
+    </DeviceType>
+
+    <!-- 12.2 관리자 PC -->
+    <DeviceType id="admin">
+      <Breakpoints>
+        <Breakpoint min="1920px">
+          <SidebarWidth>280px</SidebarWidth>
+          <Layout>full</Layout>
+        </Breakpoint>
+        <Breakpoint min="1440px" max="1919px">
+          <SidebarWidth>240px</SidebarWidth>
+          <Layout>full</Layout>
+        </Breakpoint>
+        <Breakpoint min="1024px" max="1439px">
+          <SidebarCollapsible>true</SidebarCollapsible>
+          <CollapsedSidebar>icons-only</CollapsedSidebar>
+        </Breakpoint>
+        <Breakpoint min="768px" max="1023px">
+          <SidebarStyle>mobile-menu</SidebarStyle>
+          <Layout>single-column</Layout>
+        </Breakpoint>
+      </Breakpoints>
+    </DeviceType>
+
+  </ResponsiveDesign>
+
+  <!-- ========================================================================
+       13. CSS 변수 정의
+       ======================================================================== -->
+  <CSSVariables>
+    
+    <!-- 주간 모드 (기본) -->
+    <Theme id="day" isDefault="true">
+      <Group name="colors">
+        <Variable name="--color-primary" value="#C9A962"/>
+        <Variable name="--color-primary-hover" value="#D4B978"/>
+        <Variable name="--color-primary-active" value="#B8954D"/>
+        <Variable name="--color-background" value="#F8F6F3"/>
+        <Variable name="--color-surface" value="#FFFFFF"/>
+        <Variable name="--color-surface-alt" value="#F0EDE8"/>
+        <Variable name="--color-text-primary" value="#2D2D2D"/>
+        <Variable name="--color-text-secondary" value="#6B6B6B"/>
+        <Variable name="--color-text-muted" value="#9B9B9B"/>
+        <Variable name="--color-border" value="#E5E2DD"/>
+        <Variable name="--color-success" value="#7CB07C"/>
+        <Variable name="--color-error" value="#E07B7B"/>
+        <Variable name="--color-warning" value="#E5A84B"/>
+      </Group>
+      <Group name="spacing">
+        <Variable name="--space-1" value="4px"/>
+        <Variable name="--space-2" value="8px"/>
+        <Variable name="--space-3" value="12px"/>
+        <Variable name="--space-4" value="16px"/>
+        <Variable name="--space-5" value="20px"/>
+        <Variable name="--space-6" value="24px"/>
+        <Variable name="--space-8" value="32px"/>
+        <Variable name="--space-10" value="40px"/>
+        <Variable name="--space-12" value="48px"/>
+        <Variable name="--space-16" value="64px"/>
+      </Group>
+      <Group name="typography">
+        <Variable name="--font-family" value="'Pretendard', 'Noto Sans KR', sans-serif"/>
+        <Variable name="--font-size-display-xl" value="72px"/>
+        <Variable name="--font-size-display-lg" value="56px"/>
+        <Variable name="--font-size-heading-xl" value="40px"/>
+        <Variable name="--font-size-heading-lg" value="32px"/>
+        <Variable name="--font-size-heading-md" value="24px"/>
+        <Variable name="--font-size-body-xl" value="20px"/>
+        <Variable name="--font-size-body-lg" value="18px"/>
+        <Variable name="--font-size-body-md" value="16px"/>
+        <Variable name="--font-size-body-sm" value="14px"/>
+        <Variable name="--font-size-caption" value="12px"/>
+      </Group>
+      <Group name="radius">
+        <Variable name="--radius-sm" value="8px"/>
+        <Variable name="--radius-md" value="12px"/>
+        <Variable name="--radius-lg" value="16px"/>
+        <Variable name="--radius-xl" value="24px"/>
+      </Group>
+      <Group name="transitions">
+        <Variable name="--transition-fast" value="0.15s ease-out"/>
+        <Variable name="--transition-normal" value="0.2s ease-out"/>
+        <Variable name="--transition-slow" value="0.3s ease-out"/>
+      </Group>
+      <Group name="shadows">
+        <Variable name="--shadow-sm" value="0 2px 8px rgba(0,0,0,0.08)"/>
+        <Variable name="--shadow-md" value="0 4px 16px rgba(0,0,0,0.1)"/>
+        <Variable name="--shadow-lg" value="0 8px 32px rgba(0,0,0,0.12)"/>
+        <Variable name="--shadow-xl" value="0 24px 64px rgba(0,0,0,0.16)"/>
+      </Group>
+    </Theme>
+
+    <!-- 야간 모드 -->
+    <Theme id="night" selector="[data-theme='night']">
+      <Group name="colors">
+        <Variable name="--color-primary" value="#9B6DFF"/>
+        <Variable name="--color-primary-hover" value="#B08FFF"/>
+        <Variable name="--color-primary-active" value="#7A4FE0"/>
+        <Variable name="--color-accent" value="#FF4D8D"/>
+        <Variable name="--color-background" value="#0D0D0F"/>
+        <Variable name="--color-surface" value="#1A1A1F"/>
+        <Variable name="--color-surface-alt" value="#252530"/>
+        <Variable name="--color-text-primary" value="#FFFFFF"/>
+        <Variable name="--color-text-secondary" value="#B8B8C0"/>
+        <Variable name="--color-text-muted" value="#6B6B75"/>
+        <Variable name="--color-border" value="#3A3A45"/>
+        <Variable name="--color-success" value="#4DFFFF"/>
+        <Variable name="--color-error" value="#FF4D6A"/>
+        <Variable name="--color-warning" value="#FFAA4D"/>
+        <Variable name="--color-glow" value="rgba(155, 109, 255, 0.25)"/>
+      </Group>
+    </Theme>
+
+  </CSSVariables>
+
+</UIUXSpecification>

@@ -1,0 +1,115 @@
+/* ========================================================================
+   QRScanScreen 스타일
+   ======================================================================== */
+.qr-scan-screen {
+    height: 100%;
+}
+
+.qr-scan-screen__layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    height: 100%;
+}
+
+/* 스캔 패널 */
+.qr-scan-screen__scan-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.qr-scan-screen__scan-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-12);
+    background-color: var(--color-surface);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    min-height: 300px;
+    overflow: hidden;
+}
+
+.qr-scan-screen__scan-icon {
+    font-size: 72px;
+    margin-bottom: var(--space-4);
+    opacity: 0.5;
+}
+
+.qr-scan-screen__scan-text {
+    font-size: var(--font-size-body-lg);
+    color: var(--color-text-muted);
+}
+
+.qr-scan-screen__scan-line {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+    animation: scanLine 2s linear infinite;
+}
+
+.qr-scan-screen__manual {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.qr-scan-screen__input {
+    flex: 1;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-body-md);
+}
+
+.qr-scan-screen__input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.qr-scan-screen__input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.qr-scan-screen__demo-btn {
+    width: 100%;
+}
+
+.qr-scan-screen__hint {
+    font-size: var(--font-size-caption);
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+/* 정보 패널 */
+.qr-scan-screen__info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.qr-scan-screen__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.qr-scan-screen__expired-warning {
+    color: var(--color-error);
+    font-size: var(--font-size-body-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* 반응형 */
+@media (max-width: 1024px) {
+    .qr-scan-screen__layout {
+        grid-template-columns: 1fr;
+    }
+}

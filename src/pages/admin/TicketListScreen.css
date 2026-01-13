@@ -1,0 +1,165 @@
+/* ========================================================================
+   TicketListScreen 스타일
+   ======================================================================== */
+.ticket-list-screen {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    height: 100%;
+}
+
+/* 필터 바 */
+.ticket-list-screen__filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ticket-list-screen__filters {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.ticket-list-screen__filter-btn {
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-body-sm);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.ticket-list-screen__filter-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.ticket-list-screen__filter-btn--active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #FFFFFF;
+}
+
+/* 테이블 */
+.ticket-list-screen__table-container {
+    flex: 1;
+    overflow: auto;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+}
+
+.ticket-list-screen__table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ticket-list-screen__table th {
+    position: sticky;
+    top: 0;
+    background-color: var(--color-surface-alt);
+    padding: var(--space-4);
+    text-align: left;
+    font-size: var(--font-size-body-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.ticket-list-screen__table td {
+    padding: var(--space-4);
+    font-size: var(--font-size-body-md);
+    color: var(--color-text-primary);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.ticket-list-screen__table tbody tr:hover {
+    background-color: rgba(201, 169, 98, 0.05);
+}
+
+[data-theme="night"] .ticket-list-screen__table tbody tr:hover {
+    background-color: rgba(155, 109, 255, 0.05);
+}
+
+.ticket-list-screen__empty {
+    text-align: center;
+    color: var(--color-text-muted);
+    padding: var(--space-12) !important;
+}
+
+/* 유형 뱃지 */
+.ticket-list-screen__type {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-medium);
+}
+
+.ticket-list-screen__type--general {
+    background-color: rgba(155, 109, 255, 0.1);
+    color: #9B6DFF;
+}
+
+.ticket-list-screen__type--corkage {
+    background-color: rgba(255, 77, 141, 0.1);
+    color: #FF4D8D;
+}
+
+.ticket-list-screen__type--vip {
+    background-color: rgba(201, 169, 98, 0.1);
+    color: #C9A962;
+}
+
+.ticket-list-screen__type--gallery {
+    background-color: rgba(124, 176, 124, 0.1);
+    color: #7CB07C;
+}
+
+/* 쿠폰 상태 */
+.ticket-list-screen__coupon-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-caption);
+    background-color: rgba(124, 176, 124, 0.1);
+    color: var(--color-success);
+}
+
+.ticket-list-screen__coupon-status--used {
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-muted);
+}
+
+/* 통계 */
+.ticket-list-screen__summary {
+    display: flex;
+    gap: var(--space-8);
+    padding: var(--space-4) var(--space-6);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+}
+
+.ticket-list-screen__stat {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.ticket-list-screen__stat-label {
+    font-size: var(--font-size-body-sm);
+    color: var(--color-text-secondary);
+}
+
+.ticket-list-screen__stat-value {
+    font-size: var(--font-size-body-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+}

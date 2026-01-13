@@ -1,0 +1,6 @@
+/* App 전용 스타일 */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

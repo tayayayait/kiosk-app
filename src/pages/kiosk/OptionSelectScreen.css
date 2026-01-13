@@ -1,0 +1,55 @@
+/* ========================================================================
+   OptionSelectScreen 스타일
+   ======================================================================== */
+.option-select-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    padding: var(--space-8) 0;
+}
+
+.option-select-screen__title {
+    font-size: var(--font-size-heading-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-16);
+    text-align: center;
+}
+
+.option-select-screen__cards {
+    display: flex;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.option-select-screen__cards--single {
+    /* 단일 카드 시 중앙 정렬 */
+}
+
+.option-select-screen__cards--multi {
+    /* 복수 카드 시 */
+}
+
+.option-card-icon {
+    font-size: 96px;
+    display: block;
+}
+
+/* 애니메이션 */
+.option-select-screen__cards .option-card {
+    animation: fadeInUp 0.4s ease-out backwards;
+}
+
+.option-select-screen__cards .option-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.option-select-screen__cards .option-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.option-select-screen__cards .option-card:nth-child(3) {
+    animation-delay: 0.3s;
+}

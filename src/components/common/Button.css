@@ -1,0 +1,177 @@
+/* ========================================================================
+   Button 컴포넌트 스타일
+   ======================================================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-semibold);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+/* ========================================================================
+   Sizes
+   ======================================================================== */
+.btn--sm {
+    height: 44px;
+    padding: 0 var(--space-6);
+    font-size: var(--font-size-body-sm);
+}
+
+.btn--md {
+    height: 56px;
+    padding: 0 var(--space-8);
+    font-size: var(--font-size-body-lg);
+}
+
+.btn--lg {
+    height: 72px;
+    padding: 0 var(--space-12);
+    font-size: var(--font-size-body-lg);
+}
+
+/* ========================================================================
+   Variants
+   ======================================================================== */
+
+/* Primary Button */
+.btn--primary {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    box-shadow: var(--shadow-md);
+}
+
+.btn--primary:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn--primary:active:not(:disabled) {
+    background-color: var(--color-primary-active);
+    transform: translateY(0);
+}
+
+/* 야간 모드 Glow 효과 */
+[data-theme="night"] .btn--primary {
+    box-shadow: var(--shadow-md), 0 0 24px var(--color-glow);
+}
+
+[data-theme="night"] .btn--primary:hover:not(:disabled) {
+    box-shadow: var(--shadow-lg), 0 0 32px var(--color-glow);
+}
+
+/* Secondary Button */
+.btn--secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+
+.btn--secondary:hover:not(:disabled) {
+    background-color: rgba(201, 169, 98, 0.1);
+}
+
+[data-theme="night"] .btn--secondary:hover:not(:disabled) {
+    background-color: rgba(155, 109, 255, 0.15);
+}
+
+.btn--secondary:active:not(:disabled) {
+    background-color: rgba(201, 169, 98, 0.2);
+}
+
+/* Ghost Button */
+.btn--ghost {
+    background-color: transparent;
+    color: var(--color-text-secondary);
+    padding: 0 var(--space-4);
+}
+
+.btn--ghost:hover:not(:disabled) {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+/* Kiosk Large Button */
+.btn--kiosk-large {
+    height: 120px;
+    min-width: 320px;
+    padding: 0 var(--space-12);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-heading-md);
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    box-shadow: var(--shadow-lg);
+}
+
+.btn--kiosk-large:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+}
+
+.btn--kiosk-large:active:not(:disabled) {
+    background-color: var(--color-primary-active);
+    transform: translateY(0);
+}
+
+[data-theme="night"] .btn--kiosk-large {
+    box-shadow: var(--shadow-lg), 0 0 32px var(--color-glow);
+}
+
+.btn--kiosk-large .btn__icon {
+    font-size: 48px;
+}
+
+/* ========================================================================
+   States
+   ======================================================================== */
+
+/* Full Width */
+.btn--full-width {
+    width: 100%;
+}
+
+/* Disabled */
+.btn--disabled,
+.btn:disabled {
+    background-color: var(--color-disabled-bg) !important;
+    color: var(--color-disabled-text) !important;
+    border-color: var(--color-disabled-bg) !important;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* ========================================================================
+   Icon
+   ======================================================================== */
+.btn__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn--sm .btn__icon {
+    font-size: 16px;
+}
+
+.btn--md .btn__icon {
+    font-size: 20px;
+}
+
+.btn--lg .btn__icon {
+    font-size: 24px;
+}

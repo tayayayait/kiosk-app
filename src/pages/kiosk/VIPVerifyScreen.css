@@ -1,0 +1,120 @@
+/* ========================================================================
+   VIPVerifyScreen 스타일
+   ======================================================================== */
+.vip-verify-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding: var(--space-8) 0;
+}
+
+.vip-verify-screen__title {
+  font-size: var(--font-size-heading-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-12);
+}
+
+.vip-verify-screen__scan-area {
+  width: 320px;
+  height: 320px;
+  background-color: var(--color-surface);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--space-8);
+}
+
+.vip-verify-screen__scan-area--success {
+  border-color: var(--color-success);
+  border-style: solid;
+  background-color: rgba(124, 176, 124, 0.1);
+}
+
+[data-theme="night"] .vip-verify-screen__scan-area--success {
+  background-color: rgba(77, 255, 255, 0.1);
+}
+
+.vip-verify-screen__scan-area--error {
+  border-color: var(--color-error);
+  border-style: solid;
+  background-color: rgba(224, 123, 123, 0.1);
+}
+
+[data-theme="night"] .vip-verify-screen__scan-area--error {
+  background-color: rgba(255, 77, 106, 0.1);
+}
+
+.vip-verify-screen__icon {
+  font-size: 120px;
+}
+
+.vip-verify-screen__icon--success {
+  color: var(--color-success);
+}
+
+.vip-verify-screen__icon--error {
+  color: var(--color-error);
+}
+
+.vip-verify-screen__scan-line {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+  animation: scanLine 2s linear infinite;
+}
+
+.vip-verify-screen__guide {
+  font-size: var(--font-size-heading-md);
+  color: var(--color-text-secondary);
+  text-align: center;
+  max-width: 400px;
+  margin-bottom: var(--space-4);
+}
+
+/* 스캔된 값 표시 */
+.vip-verify-screen__scanned-value {
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+
+/* 버튼 그룹 */
+.vip-verify-screen__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.vip-verify-screen__manual-btn {
+  margin-top: var(--space-2);
+}
+
+/* 스캐너 상태 표시 */
+.vip-verify-screen__scanner-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-12);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface-alt);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+}
+
+.vip-verify-screen__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-success);
+  animation: pulse 2s infinite;
+}

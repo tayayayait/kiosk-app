@@ -1,0 +1,306 @@
+/* ========================================================================
+   Card 컴포넌트 스타일
+   ======================================================================== */
+
+/* ========================================================================
+   OptionCard - 옵션 선택 카드
+   ======================================================================== */
+.option-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-8);
+    width: 320px;
+    min-height: 400px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: all var(--transition-slow);
+    text-align: center;
+}
+
+.option-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.option-card--selected {
+    border: 3px solid var(--color-primary);
+    box-shadow: 0 8px 32px rgba(201, 169, 98, 0.2);
+}
+
+[data-theme="night"] .option-card--selected {
+    box-shadow: 0 8px 32px var(--color-glow);
+}
+
+.option-card--special {
+    background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-alt) 100%);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+}
+
+.option-card--special::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(135deg, #C9A962, #9B6DFF);
+    z-index: -1;
+}
+
+.option-card__icon {
+    font-size: 96px;
+    margin-bottom: var(--space-6);
+    color: var(--color-primary);
+}
+
+.option-card__title {
+    font-size: var(--font-size-heading-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-3);
+}
+
+.option-card__description {
+    font-size: var(--font-size-body-md);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-6);
+}
+
+.option-card__price {
+    font-size: var(--font-size-display-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    margin-top: auto;
+}
+
+.option-card__action {
+    font-size: var(--font-size-body-lg);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* ========================================================================
+   TicketInfoCard - 티켓 정보 카드
+   ======================================================================== */
+.ticket-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    width: 100%;
+    max-width: 480px;
+}
+
+.ticket-card--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+}
+
+.ticket-card__empty-text {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body-lg);
+}
+
+.ticket-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.ticket-card__number {
+    font-size: var(--font-size-heading-md);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+}
+
+.ticket-card__badge {
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-semibold);
+}
+
+.ticket-card__badge--valid {
+    background-color: var(--color-success);
+    color: #FFFFFF;
+}
+
+.ticket-card__badge--expired {
+    background-color: var(--color-error);
+    color: #FFFFFF;
+}
+
+.ticket-card__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.ticket-card__row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.ticket-card__label {
+    font-size: var(--font-size-caption);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.ticket-card__value {
+    font-size: var(--font-size-body-lg);
+    color: var(--color-text-primary);
+}
+
+.ticket-card__coupons {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+.ticket-card__coupons-title {
+    font-size: var(--font-size-body-lg);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-4);
+}
+
+.ticket-card__coupons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+}
+
+/* ========================================================================
+   CouponCard - 쿠폰 상태 카드
+   ======================================================================== */
+.coupon-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    width: 100%;
+    height: 120px;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.coupon-card--unused {
+    background-color: rgba(124, 176, 124, 0.1);
+    border: 2px solid var(--color-success);
+}
+
+[data-theme="night"] .coupon-card--unused {
+    background-color: rgba(77, 255, 255, 0.1);
+}
+
+.coupon-card--unused:hover {
+    background-color: rgba(124, 176, 124, 0.2);
+    transform: scale(1.02);
+}
+
+.coupon-card--used {
+    background-color: var(--color-surface-alt);
+    border: 1px dashed var(--color-text-muted);
+    cursor: default;
+}
+
+.coupon-card__number {
+    font-size: var(--font-size-heading-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+}
+
+.coupon-card--used .coupon-card__number {
+    text-decoration: line-through;
+    color: var(--color-text-muted);
+}
+
+.coupon-card__status {
+    font-size: var(--font-size-body-sm);
+    color: var(--color-text-secondary);
+    margin-top: var(--space-2);
+}
+
+.coupon-card--unused .coupon-card__status {
+    color: var(--color-success);
+}
+
+.coupon-card__time {
+    font-size: var(--font-size-caption);
+    color: var(--color-text-muted);
+    margin-top: var(--space-1);
+}
+
+/* ========================================================================
+   PriceCard - 금액 계산 카드
+   ======================================================================== */
+.price-card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    text-align: center;
+}
+
+.price-card__line {
+    font-size: var(--font-size-body-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-4);
+}
+
+.price-card__total {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-body-lg);
+    color: var(--color-text-secondary);
+}
+
+.price-card__amount {
+    font-size: var(--font-size-heading-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+}
+
+/* ========================================================================
+   ReceiptCard - 영수증 카드
+   ======================================================================== */
+.receipt-card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+}
+
+.receipt-card__row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-3) 0;
+    border-bottom: 1px dashed var(--color-border);
+}
+
+.receipt-card__row:last-child {
+    border-bottom: none;
+}
+
+.receipt-card__label {
+    font-size: var(--font-size-body-lg);
+    color: var(--color-text-secondary);
+}
+
+.receipt-card__value {
+    font-size: var(--font-size-body-lg);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-medium);
+}

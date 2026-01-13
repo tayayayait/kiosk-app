@@ -1,0 +1,58 @@
+/* ========================================================================
+   ProgressIndicator 컴포넌트 스타일
+   ======================================================================== */
+
+/* Dots Style */
+.progress-indicator--dots {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: center;
+}
+
+.progress-indicator__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--color-border);
+    transition: all var(--transition-normal);
+}
+
+.progress-indicator__dot--active {
+    background-color: var(--color-primary);
+    transform: scale(1.2);
+}
+
+.progress-indicator__dot--completed {
+    background-color: var(--color-primary);
+    opacity: 0.5;
+}
+
+/* Bar Style */
+.progress-indicator--bar {
+    width: 100%;
+    max-width: 400px;
+    height: 4px;
+    background-color: var(--color-border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progress-indicator__bar-fill {
+    height: 100%;
+    background-color: var(--color-primary);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-slow);
+}
+
+/* Numbers Style */
+.progress-indicator--numbers {
+    display: flex;
+    gap: var(--space-1);
+    font-size: var(--font-size-body-sm);
+    color: var(--color-text-muted);
+}
+
+.progress-indicator--numbers span:first-child {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+}
